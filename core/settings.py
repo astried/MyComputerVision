@@ -19,7 +19,7 @@ PRODMODE = os.getenv('SERVERMODE') == 'prod'
 DEBUG = os.getenv('DEBUG', 'False') == 'True'
 
 if PRODMODE:
-    ALLOWED_HOSTS = os.environ.get("ALLOWED_HOSTS").split(",")
+    ALLOWED_HOSTS = os.getenv("ALLOWED_HOSTS").split(",")
 else:
     ALLOWED_HOSTS = ['localhost', '127.0.0.1']
 
