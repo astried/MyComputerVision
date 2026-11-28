@@ -23,6 +23,12 @@ if PRODMODE:
 else:
     ALLOWED_HOSTS = ['localhost', '127.0.0.1']
 
+# Izinkan IP server Anda mengirimkan data formulir
+if PRODMODE:
+    CSRF_TRUSTED_ORIGINS = os.getenv("CSRF_TRUSTED_ORIGINS").split(",")
+else:
+    CSRF_TRUSTED_ORIGINS = [ 'http://127.0.0.1:8000' , 'http://localhost:8000']
+
 # Application definition
 
 INSTALLED_APPS = [
